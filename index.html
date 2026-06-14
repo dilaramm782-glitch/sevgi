@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sana Özel Küçük Bir Sürpriz ✨</title>
+    <style>
+        :root {
+            --bg-color: #ffe5ec;
+            --main-color: #ffb3c6;
+            --btn-color: #ff4f79;
+            --text-color: #4a4a4a;
+        }
+
+        /* Mobil ekranlarda kaydırmayı engellemek ve tam oturması için */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            width: 88%;
+            max-width: 360px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 { font-size: 22px; margin-bottom: 15px; color: #ff124f; }
+        p { font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            min-height: 180px;
+            justify-content: center;
+        }
+
+        .btn {
+            background-color: var(--btn-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(255, 79, 121, 0.2);
+            transition: transform 0.1s, opacity 0.3s;
+        }
+
+        .btn:active { transform: scale(0.95); }
+        
+        .stage { display: none; }
+        .stage.active { display: block; animation: fadeIn 0.4s ease-out; }
+
+        /* Mobil Stres Butonu */
+        #stressBtn {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            font-size: 20px;
+            background-color: #ff124f;
+            box-shadow: 0 10px 20px rgba(255, 18, 79, 0.4);
+            margin: 20px auto;
+            display: block;
+            border: none;
+            color: white;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        #stressBtn:active { animation: none; transform: scale(0.9); }
+
+        /* Mobil Kalp Efektleri */
+        .heart {
+            position: absolute;
+            color: #ff124f;
+            font-size: 28px;
+            animation: flyMobile 0.8s ease-out forwards;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* İpucu Mesajı */
+        #hintText {
+            font-size: 13px;
+            color: #7a7a7a;
+            margin-top: 10px;
+            min-height: 20px;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        
+        @keyframes flyMobile {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--mx), var(--my)) scale(1.8); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- AŞAMA 1 -->
+        <div id="stage1" class="stage active">
+            <h1>Günün Sorusu 🧐</h1>
+            <p>Şu an dünyanın en tatlı, en sevilen ve moralinin bozulması kesinlikle yasak olan insanı kim?</p>
+            <div class="btn-container">
+                <button class="btn" onclick="wrongAnswer('kediler')">Kediler 🐱</button>
+                <button class="btn" onclick="nextStage(2)">Tabii ki Ben! 👑</button>
+                <button class="btn" onclick="wrongAnswer('pizza')">Pizza 🍕</button>
+            </div>
+            <div id="hintText"></div>
+        </div>
+
+        <!-- AŞAMA 2 -->
+        <div id="stage2" class="stage">
+            <h1>Stres Atma Alanı 🔨</h1>
+            <p>Biliyorum canın sıkıldı... Şimdi bu butona tüm gücünle 10 kere tıkla ve içindeki stresi buraya boşalt!</p>
+            <button id="stressBtn" onclick="hitStress(event)">VUR! 🔥</button>
+            <p id="counter" style="font-weight: bold; margin-top: 15px; font-size: 18px; color: #ff124f;">Kalan Tıklama: 10</p>
+        </div>
+
+        <!-- AŞAMA 3 -->
+        <div id="stage3" class="stage">
+            <h1>Her Zaman Yanındayım ❤️</h1>
+            <p>Günün nasıl geçerse geçsin, canını ne sıkarsa sıksın; senin çok özel, çok sevilen ve çok değerli olduğunu unutma.</p>
+            <p>Ben her zaman buradayım, senin yanındayım ve o güzel yüzünün güldüğünü görmek için sabırsızlanıyorum. ✨</p>
+            <p style="font-size: 28px; margin-top: 15px; letter-spacing: 5px;">🥰🌹💍</p>
+        </div>
+    </div>
+
+    <script>
+        let stressCount = 10;
+
+        function nextStage(stageNum) {
+            document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+            document.getElementById('stage' + stageNum).classList.add('active');
+        }
+
+        // Mobilde alert yerine butonun kaybolması ve altta tatlı bir ipucu çıkması daha akıcıdır
+        function wrongAnswer(type) {
+            const hint = document.getElementById('hintText');
+            // Tıklanan butonu bulup şirin bir şekilde gizleyelim
+            event.target.style.opacity = '0';
+            event.target.style.pointerEvents = 'none';
+
+            if(type === 'kediler') {
+                hint.innerText = "Kediler tatlı ama doğru cevap değil, tekrar dene! 🐾";
+            } else {
+                hint.innerText = "Pizza doyurur ama ruhumuzu o iyileştiremez, doğru şıkka bak! 🍕";
+            }
+        }
+
+        function hitStress(e) {
+            stressCount--;
+            document.getElementById('counter').innerText = `Kalan Tıklama: ${stressCount}`;
+
+            // Dokunmatik (Touch) veya Click koordinatlarını mobilde doğru almak için:
+            let clickX = e.clientX || (e.touches && e.touches[0].clientX);
+            let clickY = e.clientY || (e.touches && e.touches[0].clientY);
+
+            // Eğer buton tetiklemesinden koordinat gelmezse orta noktayı baz al
+            if(!clickX) {
+                const rect = e.target.getBoundingClientRect();
+                clickX = rect.left + rect.width / 2;
+                clickY = rect.top + rect.height / 2;
+            }
+
+            // Kalp efekti yaratma
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = (clickX - 15) + 'px';
+            heart.style.top = (clickY - 15) + 'px';
+            
+            // Kalplerin mobilde rastgele her yöne uçuşması için yön değişkenleri
+            const moveX = (Math.random() * 160 - 80) + 'px';
+            const moveY = (Math.random() * -150 - 50) + 'px';
+            heart.style.setProperty('--mx', moveX);
+            heart.style.setProperty('--my', moveY);
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 800);
+
+            if (stressCount <= 0) {
+                // Son tıklamada butonu kilitle ve geçiş yap
+                document.getElementById('stressBtn').style.pointerEvents = 'none';
+                setTimeout(() => { nextStage(3); }, 400);
+            }
+        }
+    </script>
+</body>
+</html>
